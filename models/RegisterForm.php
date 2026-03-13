@@ -24,6 +24,15 @@ class RegisterForm extends Model
     {
         return [
             [['full_name', 'login', 'password', 'email', 'phone'], 'required'],
+            [[ 'password'], 'string', 'min' => 8],
+            [[ 'email'], 'email'],
+            [[ 'login'], 'string', 'min' => 6],
+            [ 'login', 'match', 'pattern' => '/^[a-z\d]+$/i', 'message' => 'Логин должен содержать
+            латиницу и цифры, не менее 6 символов'],
+            [ 'full_name', 'match', 'pattern' => '/^[а-яё\s]+$/iu', 'message' => 'ФИО должно содержать
+            символы кириллицы и пробелы'],
+            [ 'phone', 'match', 'pattern' => '/^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/', 'message' => 'телефон (формат: +7(XXX)-XXX-XX-XX)'],
+            [['login'], 'unique', 'targetClass' => User::class], 
             [['full_name', 'login', 'password', 'email', 'phone'], 'string', 'max' => 255],
             // [['login'], 'unique'],
         ];
