@@ -106,4 +106,10 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasMany(Application::class, ['user_id' => 'id']);
     }
 
+    public function getIsAdmin()
+    {
+        return $this->role === 1;
+    }
+
+
 }

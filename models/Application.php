@@ -54,13 +54,13 @@ class Application extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'date_start' => 'Date Start',
-            'user_id' => 'User ID',
-            'tables_id' => 'Tables ID',
-            'status_id' => 'Status ID',
-            'phone' => 'Phone',
-            'created_at' => 'Created At',
+            'id' => 'Номер',
+            'date_start' => 'Дата начала',
+            'user_id' => 'Номер пользователя',
+            'tables_id' => 'Номер столика',
+            'status_id' => 'Номер статуса',
+            'phone' => 'Телефон',
+            'created_at' => 'Создано',
         ];
     }
 
@@ -102,6 +102,16 @@ class Application extends \yii\db\ActiveRecord
     public function getUser()
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
+    }
+
+    public function beforeValidate()
+    {
+        if (parent::beforeValidate()) {
+            // Преобразуем из формата "Y-m-d\TH:i" в "Y-m-d H:i:s"
+            $this->date_start = str_replace('T', ' ', $this->date_start);
+            return true;
+        }
+        return false;
     }
 
 }
