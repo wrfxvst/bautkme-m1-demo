@@ -4,7 +4,9 @@ namespace app\controllers;
 
 use app\models\Application;
 use app\models\Status;
+use app\models\Feedback;
 use app\models\Tables;
+use app\models;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -91,6 +93,7 @@ public function actionCreate()
 
             if ($model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);
+                Yii::$app->session->setFlash('success','Заявка успешно добавлена');
             }
         }
     } else {
@@ -110,21 +113,26 @@ public function actionCreate()
      * @return string|\yii\web\Response
      * @throws NotFoundHttpException if the model cannot be found
      */
-    public function actionUpdate($id)
+    public function actionFeedback($id)
     {
-        $model = $this->findModel($id);
+        $application = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post())) {
-            $model->user_id = Yii::$app->user->id;
-            $model->status_id = Status::getStatusId('new');
+        if ($application->feedback) {
+            Yii::$app->session->setFlash('error', 'Отзыв уже оставлен.');
+            return $this->redirect(['view', 'id' => $id]);
+        }
 
-            if ($model->save()) {
-                Yii::$app->session->setFlash('success','Заявка успешно добавлена');
-                return $this->redirect(['view', 'id' => $model->id]);
+        $model = new Feedback();
+        $model->application_id = $id;
+
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post()) && $model->save()) {
+                Yii::$app->session->setFlash('success', 'Отзыв успешно добавлен.');
+                return $this->redirect(['view', 'id' => $id]);
             }
         }
 
-        return $this->render('update', [
+        return $this->render('feedback', [
             'model' => $model,
         ]);
     }

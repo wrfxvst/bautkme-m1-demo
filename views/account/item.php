@@ -25,7 +25,7 @@ use yii\helpers\Html;
 
     <div class='d-flex gap-3 m-2'>
         <?= Html::a('Просмотр', ['view', 'id' => $model->id], ['class' => 'btn btn-outline-primary']) ?>
-        <?= $model->status->alias === 'finaly' && !$model?->feedback
+        <?= $model->status->alias === 'success' && !$model?->feedback
         ? Html::a('Отзыв', ['feedback', 'id' => $model->id], ['class' => 'btn btn-outline-warning'])
         : ''
         ?>

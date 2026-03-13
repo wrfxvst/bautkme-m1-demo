@@ -31,8 +31,10 @@ class Feedback extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['application_id', 'comment'], 'required'],
+            [['application_id'], 'integer'],
+            [['application_id'], 'unique'], // гарантирует один отзыв на заявку
             [['created_at'], 'safe'],
-            [['comment'], 'required'],
             [['comment'], 'string'],
             [['application_id'], 'exist', 'skipOnError' => true, 'targetClass' => Application::class, 'targetAttribute' => ['application_id' => 'id']],
         ];
@@ -46,7 +48,7 @@ class Feedback extends \yii\db\ActiveRecord
         return [
             'application_id' => 'Application ID',
             'created_at' => 'Created At',
-            'comment' => 'Comment',
+            'comment' => 'Комментарий',
         ];
     }
 
@@ -58,6 +60,11 @@ class Feedback extends \yii\db\ActiveRecord
     public function getApplication()
     {
         return $this->hasOne(Application::class, ['id' => 'application_id']);
+    }
+
+    public static function primaryKey()
+    {
+        return ['application_id'];
     }
 
 }
